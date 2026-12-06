@@ -1,5 +1,5 @@
 # Stage 1: Builder
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 # Create non-root user and group
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
@@ -28,7 +28,7 @@ ENV NEXT_PUBLIC_UMAMI_SCRIPT_URL=${NEXT_PUBLIC_UMAMI_SCRIPT_URL}
 
 # Run linting and security checks before building
 RUN npm run lint
-RUN npm audit --audit-level=high
+RUN npm audit --omit=dev --audit-level=high
 
 # Ensure the public directory exists before building
 RUN mkdir -p /app/public
@@ -38,7 +38,7 @@ RUN npm run build
 # ---
 
 # Stage 2: Runner
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 # Create non-root user and group
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup

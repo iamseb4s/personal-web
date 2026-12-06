@@ -29,6 +29,7 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
+      - STRAPI_TELEMETRY_DISABLED=true
     volumes:
       - ${PROD_DB_HOST_PATH:-./apps/cms/database}:/app/database
       - ${PROD_UPLOADS_HOST_PATH:-./apps/cms/public/uploads}:/app/public/uploads
