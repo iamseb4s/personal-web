@@ -27,6 +27,8 @@ services:
       dockerfile: Dockerfile.dev
     env_file:
       - ./apps/cms/.env.development
+    environment:
+      - STRAPI_TELEMETRY_DISABLED=true
     volumes:
       - ./apps/cms:/app
       - /app/node_modules

@@ -36,3 +36,6 @@ yarn-error.log*
 
 # Backups
 /backups/
+# npm cache used in container builds
+/apps/cms/.npm-cache/
+/apps/web/.npm-cache/

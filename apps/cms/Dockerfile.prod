@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Install system dependencies for Strapi
 RUN apk add --no-cache vips-dev
@@ -8,16 +8,19 @@ WORKDIR /app
 
 # Copy package files and use npm ci
 COPY ./package*.json ./
-RUN npm ci --omit=dev
 
-# Run security audit
-RUN npm audit --audit-level=critical
+# Install all deps (vite is needed to build the admin), compiling native modules
+RUN apk add --no-cache --virtual .build-deps python3 make g++ \
+ && npm ci \
+ && apk del .build-deps
 
 # Copy the rest of the application
 COPY . .
 
-# Build the Strapi application
-RUN npm run build
+# Build the Strapi app, drop dev deps and audit what actually ships
+RUN npm run build \
+ && npm prune --omit=dev \
+ && npm audit --omit=dev --audit-level=critical
 
 # Create the uploads folder, which is ignored by .dockerignore but required by Strapi
 RUN mkdir -p public/uploads
